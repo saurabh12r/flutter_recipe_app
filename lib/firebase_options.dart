@@ -41,46 +41,44 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyB10SgzkVq5Sw89Oya86URwz1LyNN3jvUM',
-    appId: '1:1018079275775:web:10dd6d5361fbafe66c7aca',
-    messagingSenderId: '1018079275775',
-    projectId: 'recipeapp-fc91c',
-    authDomain: 'recipeapp-fc91c.firebaseapp.com',
-    storageBucket: 'recipeapp-fc91c.firebasestorage.app',
+    apiKey: 'AIzaSyCc2sLHfrOKe4Iug64DiP0Wm11N5BMxnYU',
+    appId: '1:496528739108:web:31dbc50ecab0edcfe8c1b1',
+    messagingSenderId: '496528739108',
+    projectId: 'recipe-f6207',
+    authDomain: 'recipe-f6207.firebaseapp.com',
+    storageBucket: 'recipe-f6207.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCJG1f7q0jmYkOSwyANynBNOM5D3WAQuGI',
-    appId: '1:1018079275775:android:453b596e68711e326c7aca',
-    messagingSenderId: '1018079275775',
-    projectId: 'recipeapp-fc91c',
-    storageBucket: 'recipeapp-fc91c.firebasestorage.app',
+    apiKey: 'AIzaSyCi86Tq5txU_fr6_A5HExOJFHb5IN2XC1k',
+    appId: '1:496528739108:android:f158acf4b42a12b6e8c1b1',
+    messagingSenderId: '496528739108',
+    projectId: 'recipe-f6207',
+    storageBucket: 'recipe-f6207.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDwXhkpSAITd-fO2-DhNIsgAwK_Y3y3ss0',
-    appId: '1:1018079275775:ios:30f7168b4ae066f46c7aca',
-    messagingSenderId: '1018079275775',
-    projectId: 'recipeapp-fc91c',
-    storageBucket: 'recipeapp-fc91c.firebasestorage.app',
+    apiKey: 'AIzaSyAdqaQO3CVjnJ6vc_xmABh7bNGPzLxtne0',
+    appId: '1:496528739108:ios:e05ccfedfcd10606e8c1b1',
+    messagingSenderId: '496528739108',
+    projectId: 'recipe-f6207',
+    storageBucket: 'recipe-f6207.firebasestorage.app',
     iosBundleId: 'com.example.recipe',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDwXhkpSAITd-fO2-DhNIsgAwK_Y3y3ss0',
-    appId: '1:1018079275775:ios:30f7168b4ae066f46c7aca',
-    messagingSenderId: '1018079275775',
-    projectId: 'recipeapp-fc91c',
-    storageBucket: 'recipeapp-fc91c.firebasestorage.app',
+    apiKey: 'AIzaSyAdqaQO3CVjnJ6vc_xmABh7bNGPzLxtne0',
+    appId: '1:496528739108:ios:e05ccfedfcd10606e8c1b1',
+    messagingSenderId: '496528739108',
+    projectId: 'recipe-f6207',
+    storageBucket: 'recipe-f6207.firebasestorage.app',
     iosBundleId: 'com.example.recipe',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyB10SgzkVq5Sw89Oya86URwz1LyNN3jvUM',
-    appId: '1:1018079275775:web:01f601b04d1220ef6c7aca',
-    messagingSenderId: '1018079275775',
-    projectId: 'recipeapp-fc91c',
-    authDomain: 'recipeapp-fc91c.firebaseapp.com',
-    storageBucket: 'recipeapp-fc91c.firebasestorage.app',
+    apiKey: 'AIzaSyCc2sLHfrOKe4Iug64DiP0Wm11N5BMxnYU',
+    appId: '1:496528739108:web:6fe8b747412413f0e8c1b1',
+    messagingSenderId: '496528739108',
+    projectId: 'recipe-f6207',
+    authDomain: 'recipe-f6207.firebaseapp.com',
+    storageBucket: 'recipe-f6207.firebasestorage.app',
   );
 }

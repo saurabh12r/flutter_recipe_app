@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:recipe/Widget/banner.dart';
 import 'package:recipe/Widget/food_items_display.dart';
@@ -32,11 +33,11 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const SizedBox(
-              height: 10,
+            SizedBox(
+              height: 10.h,
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15),
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -45,12 +46,12 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
                   BannerToExplore(),
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      vertical: 20,
+                      vertical: 20.h,
                     ),
                     child: Text(
                       "Categories",
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 20.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -58,16 +59,18 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
 
                   // for category
                   selectedCategory(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "Quick & Easy",
-                        style: TextStyle(
-                            fontSize: 20,
-                            letterSpacing: 20,
-                            fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Text(
+                          "Quick & Easy",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 20.sp, fontWeight: FontWeight.bold),
+                        ),
                       ),
                       TextButton(
                           onPressed: () {
@@ -96,12 +99,15 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
                   final List<DocumentSnapshot> recipes =
                       snapshot.data?.docs ?? [];
                   return Padding(
-                    padding: const EdgeInsets.only(top: 5, left: 15),
+                    padding: EdgeInsets.only(top: 5.h, left: 15.w),
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: recipes
-                            .map((e) => FoodItemsDisplay(documentSnapshot: e))
+                            .map((e) => FoodItemsDisplay(
+                                  documentSnapshot: e,
+                                  width: 230.w,
+                                ))
                             .toList(),
                       ),
                     ),
@@ -138,17 +144,17 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
                           },
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(25),
+                              borderRadius: BorderRadius.circular(25.r),
                               color: category ==
                                       streamSnapshot.data!.docs[index]['Cname']
                                   ? kprimaryColor
                                   : Colors.white,
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 10,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 20.w,
+                              vertical: 10.h,
                             ),
-                            margin: const EdgeInsets.only(right: 20),
+                            margin: EdgeInsets.only(right: 20.w),
                             child: Text(
                               streamSnapshot.data!.docs[index]['Cname'],
                               style: TextStyle(
@@ -173,7 +179,7 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
 
   Padding mySearchBar() {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 22),
+      padding: EdgeInsets.symmetric(vertical: 22.h),
       child: TextField(
         decoration: InputDecoration(
           filled: true,
@@ -183,7 +189,7 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
           hintText: "Search any recipes",
           hintStyle: TextStyle(color: Colors.grey),
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(10.r),
               borderSide: BorderSide.none),
         ),
       ),
@@ -193,12 +199,13 @@ class _MtAppHomeScreen extends State<MtAppHomeScreen> {
   Row headerPart() {
     return Row(
       children: [
-        Text(
-          'What are you\ncooking today?',
-          style:
-              TextStyle(fontSize: 32, fontWeight: FontWeight.bold, height: 1),
+        Expanded(
+          child: Text(
+            'What are you\ncooking today?',
+            style: TextStyle(
+                fontSize: 32.sp, fontWeight: FontWeight.bold, height: 1),
+          ),
         ),
-        Spacer(),
         MyIconButton(icon: Iconsax.notification, pressed: () {})
       ],
     );

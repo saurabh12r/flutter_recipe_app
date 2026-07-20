@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 
 class QuantityIncrementDecrement extends StatelessWidget {
@@ -15,30 +16,31 @@ class QuantityIncrementDecrement extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(
         border: Border.all(
           width: 2.5,
           color: Colors.grey.shade300,
         ),
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(25.r),
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
             onPressed: onRemov,
             icon: const Icon(Iconsax.minus),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10.w),
           Text(
             "$currentNumber",
-            style: const TextStyle(
-              fontSize: 16,
+            style: TextStyle(
+              fontSize: 16.sp,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10.w),
           IconButton(
             onPressed: onAdd,
             icon: const Icon(Iconsax.add),

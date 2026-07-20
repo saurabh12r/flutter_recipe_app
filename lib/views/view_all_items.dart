@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:recipe/Widget/food_items_display.dart';
 import 'package:recipe/Widget/my_icon_button.dart';
@@ -24,7 +25,7 @@ class _ViewAllItemsState extends State<ViewAllItems> {
         automaticallyImplyLeading: false,
         actions: [
           SizedBox(
-            width: 15,
+            width: 15.w,
           ),
           MyIconButton(
             icon: Icons.arrow_back,
@@ -35,17 +36,19 @@ class _ViewAllItemsState extends State<ViewAllItems> {
           Spacer(),
           Text(
             'Quick & Easy ',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
           ),
           Spacer(),
           MyIconButton(icon: Iconsax.notification, pressed: () {}),
           SizedBox(
-            width: 15,
+            width: 15.w,
           )
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 15, right: 5),
+        padding: EdgeInsets.only(left: 15.w, right: 15.w, bottom: 15.h),
         child: Column(
           children: [
             StreamBuilder(
@@ -57,30 +60,49 @@ class _ViewAllItemsState extends State<ViewAllItems> {
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, childAspectRatio: 0.78),
+                          crossAxisCount: 2,
+                          // A fixed extent keeps the tile taller than the card
+                          // plus its rating row; a ratio drifts with width and
+                          // clips the bottom on narrow screens.
+                          mainAxisExtent: 265.h,
+                          mainAxisSpacing: 10.h),
                       itemBuilder: (context, index) {
                         final DocumentSnapshot documentSnapshot =
                             streamSnapshot.data!.docs[index];
                         return Column(
                           children: [
-                            FoodItemsDisplay(
-                                documentSnapshot: documentSnapshot),
-                            Row(children: [
-                              Icon(Iconsax.star1, color: Colors.amberAccent),
-                              SizedBox(width: 5),
-                              Text(
-                                documentSnapshot['rating'],
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            // Expanded so the card absorbs the slack in the
+                            // tile; the rating row below keeps its own height.
+                            Expanded(
+                              child: FoodItemsDisplay(
+                                documentSnapshot: documentSnapshot,
+                                flexibleImage: true,
                               ),
-                              Text("/5"),
-                              SizedBox(width: 5),
-                              Text(
-                                "${documentSnapshot['reviews'.toString()]} Reviews",
-                                style: TextStyle(color: Colors.grey),
-                              )
-                            ])
+                            ),
+                            SizedBox(height: 5.h),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Row(children: [
+                                Icon(Iconsax.star1,
+                                    size: 18.sp, color: Colors.amberAccent),
+                                SizedBox(width: 5.w),
+                                Text(
+                                  documentSnapshot['rating'],
+                                  style: TextStyle(
+                                    fontSize: 13.sp,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text("/5", style: TextStyle(fontSize: 13.sp)),
+                                SizedBox(width: 5.w),
+                                Text(
+                                  "${documentSnapshot['reviews']} Reviews",
+                                  style: TextStyle(
+                                      fontSize: 13.sp, color: Colors.grey),
+                                )
+                              ]),
+                            )
                           ],
                         );
                       });

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import 'package:recipe/Widget/my_icon_button.dart';
@@ -23,8 +24,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     List<double> baseAmounts = widget.documentSnapshot['ingredintAmt']
         .map<double>((amount) => double.parse(amount.toString()))
         .toList();
-    Provider.of<QuantityProvider>(context, listen: false)
-        .setBaseIngredientAmounts(baseAmounts);
+    // Deferred to after the frame: notifying listeners straight from initState
+    // marks the provider dirty while the tree is still building.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Provider.of<QuantityProvider>(context, listen: false)
+          .setBaseIngredientAmounts(baseAmounts);
+    });
   }
 
   @override
@@ -42,7 +48,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             Stack(
               children: [
                 Container(
-                  height: MediaQuery.of(context).size.height / 2.1,
+                  height: 380.h,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       fit: BoxFit.cover,
@@ -53,9 +59,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   ),
                 ),
                 Positioned(
-                  top: 40,
-                  left: 10,
-                  right: 10,
+                  top: 40.h,
+                  left: 10.w,
+                  right: 10.w,
                   child: Row(
                     children: [
                       MyIconButton(
@@ -72,16 +78,19 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     ],
                   ),
                 ),
+                // Anchored to the bottom of the image instead of to the screen
+                // width, which pushed it off the stack on wide displays.
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: MediaQuery.of(context).size.width,
+                  bottom: 0,
                   child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(20),
+                    height: 20.h,
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(20.r),
+                      ),
                     ),
                   ),
                 ),
@@ -89,40 +98,40 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             ),
             Center(
               child: Container(
-                width: 40,
-                height: 8,
+                width: 40.w,
+                height: 8.h,
                 decoration: BoxDecoration(
                   color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(20.r),
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10.h),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     widget.documentSnapshot['name'],
-                    style: const TextStyle(
-                      fontSize: 24,
+                    style: TextStyle(
+                      fontSize: 24.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Iconsax.flash_1,
-                        size: 20,
+                        size: 20.sp,
                         color: Colors.grey,
                       ),
                       Text(
                         "${widget.documentSnapshot['cal']} Cal",
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontSize: 14.sp,
                           color: Colors.grey,
                         ),
                       ),
@@ -133,30 +142,30 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           color: Colors.grey,
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Iconsax.clock,
-                        size: 20,
+                        size: 20.sp,
                         color: Colors.grey,
                       ),
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5.w),
                       Text(
                         "${widget.documentSnapshot['time']} Min",
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: 12.sp,
                           color: Colors.grey,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   Row(
                     children: [
                       const Icon(
                         Iconsax.star1,
                         color: Colors.amberAccent,
                       ),
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5.w),
                       Text(
                         widget.documentSnapshot['rating'],
                         style: const TextStyle(
@@ -164,7 +173,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         ),
                       ),
                       const Text("/5"),
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5.w),
                       Text(
                         "${widget.documentSnapshot['reviews']} Reviews",
                         style: const TextStyle(
@@ -173,24 +182,24 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   Row(
                     children: [
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             "Ingredients",
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 20.sp,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 10),
+                          SizedBox(height: 10.h),
                           Text(
                             "How many servings?",
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 14.sp,
                               color: Colors.grey,
                             ),
                           ),
@@ -204,7 +213,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   // List of Ingredients (Aligned)
                   Column(
                     children: List.generate(
@@ -219,11 +228,11 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         children: [
                           // Ingredient Image
                           Container(
-                            height: 60,
-                            width: 60,
-                            margin: const EdgeInsets.only(bottom: 10),
+                            height: 60.h,
+                            width: 60.w,
+                            margin: EdgeInsets.only(bottom: 10.h),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(20.r),
                               image: DecorationImage(
                                 fit: BoxFit.cover,
                                 image: NetworkImage(
@@ -233,13 +242,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 20),
+                          SizedBox(width: 20.w),
                           // Ingredient Name
                           Expanded(
                             child: Text(
                               widget.documentSnapshot['ingredintname'][index],
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 16.sp,
                                 color: Colors.grey.shade400,
                               ),
                             ),
@@ -248,7 +257,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           Text(
                             "${quantityProvider.updateIngredientAmounts[index]}gm",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 16.sp,
                               color: Colors.grey.shade400,
                             ),
                           ),
@@ -256,7 +265,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 40),
+                  SizedBox(height: 40.h),
                 ],
               ),
             ),
@@ -272,25 +281,34 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
       backgroundColor: Colors.transparent,
       elevation: 0,
       onPressed: () {},
-      label: Row(
+      // A FloatingActionButton sizes itself to its label, which leaves the row
+      // unbounded, so pin it to the screen width first.
+      label: SizedBox(
+        width: 1.sw - 60.w,
+        child: Row(
         children: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: kprimaryColor,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 100, vertical: 13),
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () {},
-            child: const Text(
-              "Start Cooking",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 17,
+          // Expanded instead of a 100dp horizontal padding, which made the
+          // button wider than the screen on small phones.
+          Expanded(
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: kprimaryColor,
+                padding: EdgeInsets.symmetric(vertical: 13.h),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {},
+              child: Text(
+                "Start Cooking",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17.sp,
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10.w),
           IconButton(
             style: IconButton.styleFrom(
               shape: CircleBorder(
@@ -310,10 +328,11 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               color: provider.isExist(widget.documentSnapshot)
                   ? Colors.red
                   : Colors.black,
-              size: 22,
+              size: 22.sp,
             ),
           ),
         ],
+        ),
       ),
     );
   }
