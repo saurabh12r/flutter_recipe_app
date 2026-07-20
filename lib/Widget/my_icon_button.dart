@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MyIconButton extends StatelessWidget {
   final IconData icon;
@@ -11,9 +12,9 @@ class MyIconButton extends StatelessWidget {
     return IconButton(
         style: IconButton.styleFrom(
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
             backgroundColor: Colors.white,
-            fixedSize: const Size(50, 50)),
+            fixedSize: Size(50.w, 50.w)),
         onPressed: pressed,
         icon: Icon(icon));
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:recipe/utils/const.dart';
 import 'package:recipe/views/FavoriteScreen.dart';
@@ -31,7 +32,7 @@ class _AppmainScreenState extends State<AppMainScreen> {
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
-        iconSize: 28,
+        iconSize: 28.sp,
         currentIndex: selectedIndex,
         selectedLabelStyle:
             TextStyle(color: kprimaryColor, fontWeight: FontWeight.w600),
@@ -70,7 +71,7 @@ class _AppmainScreenState extends State<AppMainScreen> {
     return Center(
       child: Icon(
         iconName,
-        size: 100,
+        size: 100.sp,
         color: kprimaryColor,
       ),
     );
